@@ -1,0 +1,6 @@
+# dsh_whale_eye bundle patch（看 / watch）
+- insert:
+    - id: bili-scroll
+      name: dsh_whale_eye
+      config:
+        enabled: true

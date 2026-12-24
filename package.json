@@ -1,0 +1,77 @@
+{
+  "name": "dsh_whale_eye",
+  "version": "0.1.0",
+  "description": "看（dsh_whale_eye）：DSH 视频整合插件——线上刷 B 站（dsh-bili-subagent/dsh-bili-whale 合并）、统一视频理解入口 watch（底层 Video2Agent CLI）、本地视频。",
+  "keywords": [
+    "dsh",
+    "dsh-plugin",
+    "deepseek-harness",
+    "video-understanding",
+    "bilibili",
+    "video2agent",
+    "watch",
+    "local-first",
+    "integration"
+  ],
+  "license": "MIT",
+  "author": "Lori0118",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Lori0118/dsh_whale_eye.git"
+  },
+  "homepage": "https://github.com/Lori0118/dsh_whale_eye#readme",
+  "type": "module",
+  "main": "index.js",
+  "exports": {
+    ".": "./index.js",
+    "./client": "./client.js",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "index.js",
+    "client.js",
+    "cordis.patch.yml",
+    "lib",
+    "vendor",
+    "README.md",
+    "THIRD_PARTY_NOTICES.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "selfcheck": "node selfcheck.mjs",
+    "test": "node test/watch-smoke.mjs"
+  },
+  "engines": {
+    "dsh": ">=0.2.1-rc.2",
+    "node": ">=22"
+  },
+  "peerDependencies": {
+    "@deepseek-ai/dsh-tools": "*",
+    "@deepseek-ai/schemastery": "*"
+  },
+  "peerDependenciesMeta": {
+    "@deepseek-ai/dsh-tools": {
+      "optional": true
+    },
+    "@deepseek-ai/schemastery": {
+      "optional": true
+    }
+  },
+  "dependencies": {
+    "@deepseek-ai/schemastery": "^3.18.1",
+    "qrcode": "1.5.4"
+  },
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "platform": "web",
+      "inject": [
+        "@deepseek-ai/dsh-client-runtime",
+        "@deepseek-ai/dsh-client-ui-settings",
+        "@deepseek-ai/dsh-client-ui-settings-plugins"
+      ]
+    }
+  }
+}
